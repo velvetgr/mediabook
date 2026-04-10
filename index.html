@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B & B2C Media Guide | Interactive Book</title>
+  <meta name="description" content="Διαδραστικό βιβλίο με B2B & B2C πλατφόρμες προβολής για Μόδα, Beauty, Wellness, Health, Home, Hospitality & HORECA.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #042444;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Inter', sans-serif;
+      padding: 2rem 1rem 4rem;
+      color: #eef3fc;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff, #9fc7e0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .subhead {
+      text-align: center;
+      color: #bdd4e8;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #2c5a7a;
+      padding-bottom: 1rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: #1e3a5f;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 60px;
+      color: #eef3fc;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn:hover {
+      background: #2c6b97;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #5a9bc2;
+      color: #042444;
+    }
+    .page {
+      display: none;
+      background: #fefef7;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      color: #1e2f3c;
+      animation: fade 0.2s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(5px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .category-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      border-left: 5px solid #2c6b97;
+      padding-left: 1rem;
+      margin-bottom: 0.3rem;
+      color: #042444;
+    }
+    .category-sub {
+      color: #3c5a74;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .split {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+    }
+    .col {
+      flex: 1;
+      min-width: 260px;
+      background: #ffffff;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid #cbdde9;
+    }
+    .col h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #042444;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .col h3 span {
+      font-size: 0.7rem;
+      background: #e2edf5;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+    }
+    .platform {
+      border-bottom: 1px solid #e2ecf3;
+      padding-bottom: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .platform-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #042444;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.65rem;
+      background: #eaf2f8;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      color: #1c6582;
+    }
+    .desc {
+      font-size: 0.8rem;
+      color: #2c4b66;
+      margin-top: 0.3rem;
+    }
+    .metrics {
+      font-size: 0.7rem;
+      color: #2a6b8f;
+      margin-top: 0.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .metrics span {
+      background: #eff6fc;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+    }
+    .tip {
+      background: #e9f1f7;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      border-left: 4px solid #2c6b97;
+      color: #042444;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #9abbd6;
+    }
+    @media (max-width: 700px) {
+      .col { min-width: 100%; }
+      .page { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>📖 Το Βιβλίο των Media | B2B & B2C</h1>
+  <div class="subhead">Πλατφόρμες προβολής ανά κατηγορία — αναλυτικά για επαγγελματίες και καταναλωτές</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-cat="fashion">Μόδα</button>
+    <button class="tab-btn" data-cat="beauty">Beauty</button>
+    <button class="tab-btn" data-cat="wellness">Wellness</button>
+    <button class="tab-btn" data-cat="health">Health</button>
+    <button class="tab-btn" data-cat="home">Home & Deco</button>
+    <button class="tab-btn" data-cat="hospitality">Hospitality</button>
+    <button class="tab-btn" data-cat="horeca">HORECA</button>
+  </div>
+
+  <!-- ΜΟΔΑ -->
+  <div id="fashion" class="page active-page">
+    <div class="category-title">Μόδα & Αξεσουάρ</div>
+    <div class="category-sub">Ανδρική/γυναικεία ένδυση, ρολόγια, τσάντες, γυαλιά</div>
+    <div class="split">
+      <div class="col"><h3>🏢 B2B <span>Προμηθευτές</span></h3>
+        <div class="platform"><div class="platform-name">LinkedIn <span class="badge">core B2B</span></div><div class="desc">Στόχευση αγοραστών, brand managers. CPC €5-12.</div></div>
+        <div class="platform"><div class="platform-name">B2B Marketplaces (Faire)<span class="badge">Χονδρική</span></div><div class="desc">Πλατφόρμες για καταστήματα.</div></div>
+      </div>
+      <div class="col"><h3>🛍️ B2C <span>Καταναλωτές</span></h3>
+        <div class="platform"><div class="platform-name">YouTube <span class="badge">Reviews/Luxury</span></div><div class="desc">Unboxings, styling, ROAS 4:1-6:1.</div><div class="metrics"><span>View rate 35-50%</span></div></div>
+        <div class="platform"><div class="platform-name">TikTok <span class="badge">Viral</span></div><div class="desc">Outfit checks, GRWM, engagement 4.2%.</div></div>
+        <div class="platform"><div class="platform-name">Instagram <span class="badge">Αισθητική</span></div><div class="desc">Reels, carousels, micro-influencers.</div></div>
+        <div class="platform"><div class="platform-name">Pinterest <span class="badge">Έμπνευση</span></div><div class="desc">85% αγοράζουν όσα βρίσκουν, CPC χαμηλό.</div></div>
+      </div>
+    </div>
+    <div class="tip">💡 B2B → LinkedIn + Marketplaces · B2C → YouTube (reviews) + TikTok (viral) + Pinterest.</div>
+  </div>
+
+  <!-- BEAUTY -->
+  <div id="beauty" class="page">
+    <div class="category-title">Beauty</div><div class="category-sub">Makeup, skincare, haircut, αρώματα</div>
+    <div class="split"><div class="col"><h3>🏢 B2B</h3><div class="platform"><div class="platform-name">LinkedIn <span class="badge">Beauty buyers</span></div><div class="desc">Salon owners, spa managers.</div></div><div class="platform"><div class="platform-name">Beauty B2B portals</div><div class="desc">Cosmoprof, επαγγελματικά μεγέθη.</div></div></div>
+    <div class="col"><h3>🛍️ B2C</h3><div class="platform"><div class="platform-name">TikTok <span class="badge">#1</span></div><div class="desc">GRWM, skinfluencers, #Makeup >200δις views.</div><div class="metrics"><span>CPC $0.50-1.50</span></div></div><div class="platform"><div class="platform-name">YouTube <span class="badge">Deep dives</span></div><div class="desc">Ingredient breakdowns, reviews.</div></div><div class="platform"><div class="platform-name">Instagram <span class="badge">Shelfies</span></div><div class="desc">Micro-influencers, carousels.</div></div></div></div>
+    <div class="tip">🎯 B2B → LinkedIn · B2C → TikTok + YouTube + Instagram.</div>
+  </div>
+
+  <!-- WELLNESS -->
+  <div id="wellness" class="page"><div class="category-title">Wellness</div><div class="category-sub">Συμπληρώματα, ψυχική υγεία, fitness</div><div class="split"><div class="col"><h3>🏢 B2B</h3><div class="platform"><div class="platform-name">LinkedIn</div><div class="desc">Corporate wellness, HR managers.</div></div></div><div class="col"><h3>🛍️ B2C</h3><div class="platform"><div class="platform-name">YouTube</div><div class="desc">Εκπαίδευση, adaptogens, CPA ~$48.</div></div><div class="platform"><div class="platform-name">TikTok</div><div class="desc">"What I take in a day"</div></div><div class="platform"><div class="platform-name">Pinterest</div><div class="desc">70% GenZ για wellness ιδέες.</div></div></div></div><div class="tip">📘 B2B → LinkedIn · B2C → YouTube (εκπαίδευση) + TikTok.</div></div>
+
+  <!-- HEALTH -->
+  <div id="health" class="page"><div class="category-title">Health</div><div class="category-sub">Φάρμακα, ιατρικές συσκευές, κλινικές, ασφάλιση — υψηλή συμμόρφωση</div><div class="split"><div class="col"><h3>🏢 B2B</h3><div class="platform"><div class="platform-name">LinkedIn</div><div class="desc">Νοσοκομειακοί αγοραστές, procurement.</div></div></div><div class="col"><h3>🛍️ B2C</h3><div class="platform"><div class="platform-name">Google Ads</div><div class="desc">Αναζήτηση "γιατρός", Click-to-Call >16%.</div><div class="metrics"><span>CPC ασφάλισης $18.5</span></div></div><div class="platform"><div class="platform-name">Meta (FB/IG)</div><div class="desc">Εκπαιδευτικό περιεχόμενο, απαγορεύονται before/after.</div></div></div></div><div class="tip">⚠️ Compliance πάνω απ' όλα. B2B LinkedIn · B2C Google Search + Call extensions.</div></div>
+
+  <!-- HOME & DECO -->
+  <div id="home" class="page"><div class="category-title">Home & Deco</div><div class="split"><div class="col"><h3>🏢 B2B</h3><div class="platform"><div class="platform-name">LinkedIn</div><div class="desc">Architects, hotel procurement.</div></div></div><div class="col"><h3>🛍️ B2C</h3><div class="platform"><div class="platform-name">Pinterest</div><div class="desc">#1, conversion 3.8%, CPC 0.50-1.50€.</div></div><div class="platform"><div class="platform-name">YouTube</div><div class="desc">DIY, furniture walkthroughs.</div></div><div class="platform"><div class="platform-name">Instagram/TikTok</div><div class="desc">Before/After, room tours.</div></div></div></div><div class="tip">🪴 B2B LinkedIn · B2C Pinterest + YouTube.</div></div>
+
+  <!-- HOSPITALITY -->
+  <div id="hospitality" class="page"><div class="category-title">Hospitality</div><div class="split"><div class="col"><h3>🏢 B2B</h3><div class="platform"><div class="platform-name">LinkedIn</div><div class="desc">Event planners, travel managers.</div></div></div><div class="col"><h3>🛍️ B2C</h3><div class="platform"><div class="platform-name">Google Hotel Ads</div><div class="desc">CPA ~$48.</div></div><div class="platform"><div class="platform-name">Instagram/TikTok</div><div class="desc">Drone πλάνα, behind the scenes.</div></div><div class="platform"><div class="platform-name">YouTube</div><div class="desc">Walkthroughs, reviews.</div></div></div></div><div class="tip">🌊 B2C → Google Hotel Ads + IG/TikTok.</div></div>
+
+  <!-- HORECA -->
+  <div id="horeca" class="page"><div class="category-title">HORECA</div><div class="category-sub">Εστιατόρια, καφέ, catering — B2C & B2B</div><div class="split"><div class="col"><h3>🏢 B2B</h3><div class="platform"><div class="platform-name">LinkedIn</div><div class="desc">F&B managers, procurement.</div></div><div class="platform"><div class="platform-name">B2B Marketplaces</div><div class="desc">Metro, Amazon Business, >60% online αγορές.</div></div></div><div class="col"><h3>🛍️ B2C</h3><div class="platform"><div class="platform-name">Google Maps/Ads</div><div class="desc">"εστιατόριο κοντά μου", CPC $1.95.</div></div><div class="platform"><div class="platform-name">Instagram/TikTok</div><div class="desc">Φαγητό σε κίνηση, cheese pull, engagement 4.2%.</div></div></div></div><div class="tip">🍽️ B2B LinkedIn + B2B marketplaces · B2C Google Maps + TikTok/IG.</div></div>
+
+  <footer>© Διαδραστικό βιβλίο | B2B & B2C ανάλυση 2026 | Χρώμα #042444</footer>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.tab-btn');
+  const pages = document.querySelectorAll('.page');
+  function showCategory(cat) {
+    pages.forEach(page => page.classList.remove('active-page'));
+    const target = document.getElementById(cat);
+    if (target) target.classList.add('active-page');
+    btns.forEach(btn => {
+      if (btn.getAttribute('data-cat') === cat) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+  }
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-cat');
+      showCategory(cat);
+    });
+  });
+</script>
+</body>
+</html>
